@@ -1,3 +1,6 @@
+// Footer copyright year
+document.querySelectorAll(".year").forEach(el => el.textContent = new Date().getFullYear());
+
 const copyButton = document.querySelector(".copy-button");
 const copyText = document.querySelector(".copy-text");
 const copyTextWrapper = document.querySelector(".copy-text-wrapper")
