@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>LeBlanc Engineering | hub: One Page for My Whole Homelab</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="LeBlanc Engineering is a blog and personal website dedicated to computer science, design, learning, and technology.">
+        <link rel="stylesheet" href="../styles.css">
+        <script src="https://kit.fontawesome.com/1a6fbd13c0.js" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <nav>
+            <div class="header">
+                <span class="title-link">
+                    <a class="internal-link plain" href="../index.html">LeBlanc Engineering</a>
+                </span>
+                <span class="about-link">
+                    <a class="plain muted" href="../about.html">About</a>
+                </span>
+            </div>
+        </nav>
+        <div>
+            <main>
+                <article>
+                    <div>
+                        <h1>hub: One Page for My Whole Homelab</h1>
+                        <table class="article-table">
+                            <tbody>
+                                <tr>
+                                    <td class="muted">Date</td>
+                                    <td>11/19/2026</td>
+                                </tr>
+                                <tr>
+                                    <td class="muted">Tags</td>
+                                    <td>
+                                        <a href="" class="tag">Homelab</a>
+                                        <a href="" class="tag">Next.js</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h2>Too many tabs</h2>
+                        <p>My homelab grew the way they all do. A server for Jellyfin, a Pi running Pi-hole, a droplet for a few web apps, a budgeting app, a bookmark manager, a local LLM, a tiny Kubernetes cluster to learn on. Every one of those has its own admin page, and none of them tell me anything unless I go and look.</p>
+
+                        <p>So at the end of October I started building <span class="highlight">hub</span>: one page I can open in the morning that answers "is anything wrong?" first, and then shows everything else I care about at a glance. Servers, drives, the network, containers, the weather, what's due for school, the front door camera. Three weeks and 166 commits later it has 29 integrations, 18 pages and 51 alert rules, and it's the first tab I open every day.</p>
+
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <a href="./img/hub-overview.jpg"><img src="./img/hub-overview.jpg" width="100%" alt="hub's Overview page: 12 of 12 systems up, a Needs attention list, a map of the setup and a fleet table"/></a>
+                        </div>
+                        <p>The Overview. The big number is how many things are up. Bright colour is saved for problems.</p>
+
+                        <h2>Quiet unless something is wrong</h2>
+                        <p>The main rule I gave myself: healthy things don't get badges or colour. If everything is fine the page is calm and mostly grey. If a drive is filling up or a container is down, it gets a badge on its card and a line in "Needs attention" at the top, with words next to the colour so it's never just a red dot. It sounds obvious, but most dashboards I've used light up green everywhere, and then the one red thing gets lost.</p>
+
+                        <p>The other rule is that hub records its own history. Every card runs in the background once a minute, even with no browser open, and the numbers go into SQLite. That's where the uptime bars, the speed test chart and the "fills up in about 5 days" predictions come from. No Prometheus server, no Grafana, just one file that gets backed up every night.</p>
+
+                        <h2>How it works</h2>
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <div style="padding: 1.2em; background: var(--dark);">
+<svg class="d" viewBox="0 0 760 560" width="100%" role="img" aria-labelledby="d1t" xmlns="http://www.w3.org/2000/svg"><title id="d1t">How hub works: sources feed plugins, a collector records history and alerts, and results go to the dashboard, ntfy, Discord and healthchecks.io</title>
+<style>
+  .d text { font-family: system-ui, -apple-system, sans-serif; fill: var(--light); }
+  .d .t { font-size: 17px; font-weight: 600; }
+  .d .s { font-size: 13px; opacity: .7; }
+  .d .z { font-size: 14px; font-weight: 600; fill: var(--yellow); }
+  .d .box { fill: none; stroke: var(--light); stroke-width: 1.5; rx: 6; }
+  .d .hub { fill: none; stroke: var(--yellow); stroke-width: 2.5; rx: 8; }
+  .d .zone { fill: none; stroke: var(--light); stroke-opacity: .35; stroke-width: 1.5; stroke-dasharray: 2 5; rx: 10; }
+  .d .a { stroke: var(--light); stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+  .d .ay { stroke: var(--yellow); stroke-width: 1.5; fill: none; marker-end: url(#arry); }
+  .d .ts { stroke: var(--blue); stroke-width: 2; fill: none; stroke-dasharray: 8 5; }
+  .d .pub { stroke: var(--light); stroke-width: 1.5; fill: none; stroke-dasharray: 2 4; marker-end: url(#arr); }
+</style>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--light)"/></marker>
+  <marker id="arry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--yellow)"/></marker>
+</defs>
+<text class="z" x="10" y="22">Where the numbers come from</text>
+<rect class="box" x="10" y="34" width="236" height="104"/>
+<text class="t" x="24" y="60">Machines</text>
+<text class="s" x="24" y="82">node-exporter on each host</text>
+<text class="s" x="24" y="100">drive health, folder sizes</text>
+<text class="s" x="24" y="118">Docker on both hosts</text>
+<rect class="box" x="262" y="34" width="236" height="104"/>
+<text class="t" x="276" y="60">Home services</text>
+<text class="s" x="276" y="82">Pi-hole, Jellyfin, Ollama</text>
+<text class="s" x="276" y="100">Sure, Karakeep, k3d</text>
+<text class="s" x="276" y="118">Ring, bird feeder</text>
+<rect class="box" x="514" y="34" width="236" height="104"/>
+<text class="t" x="528" y="60">Internet APIs</text>
+<text class="s" x="528" y="82">NOAA weather, Google</text>
+<text class="s" x="528" y="100">Canvas, Steam, Tailscale</text>
+<text class="s" x="528" y="118">Apple Health (pushed in)</text>
+<path class="a" d="M128 140 L128 188"/>
+<path class="a" d="M380 140 L380 188"/>
+<path class="a" d="M632 140 L632 188"/>
+<rect class="hub" x="10" y="192" width="740" height="200"/>
+<text class="z" x="26" y="218">hub, a Next.js app in Docker on buffalo</text>
+<rect class="box" x="26" y="236" width="160" height="100"/>
+<text class="t" x="40" y="262">Plugins</text>
+<text class="s" x="40" y="284">one package per</text>
+<text class="s" x="40" y="302">integration</text>
+<path class="ay" d="M188 286 L206 286"/>
+<rect class="box" x="208" y="236" width="160" height="100"/>
+<text class="t" x="222" y="262">Runtime</text>
+<text class="s" x="222" y="284">caches each fetch,</text>
+<text class="s" x="222" y="302">merges duplicates</text>
+<path class="ay" d="M370 286 L388 286"/>
+<rect class="box" x="390" y="236" width="160" height="100"/>
+<text class="t" x="404" y="262">Collector</text>
+<text class="s" x="404" y="284">runs every card</text>
+<text class="s" x="404" y="302">once a minute</text>
+<path class="ay" d="M552 286 L570 286"/>
+<rect class="box" x="572" y="236" width="160" height="100"/>
+<text class="t" x="586" y="262">SQLite</text>
+<text class="s" x="586" y="284">7 days raw,</text>
+<text class="s" x="586" y="302">a year hourly</text>
+<text class="s" x="26" y="372">51 alert rules read that history: a service down, a disk 90% full, days until full, a late backup...</text>
+<path class="a" d="M98 394 L98 438"/>
+<rect class="box" x="10" y="442" width="176" height="76"/>
+<text class="t" x="24" y="468">Dashboard</text>
+<text class="s" x="24" y="490">18 pages, live cards</text>
+<path class="a" d="M285 394 L285 438"/>
+<rect class="box" x="197" y="442" width="176" height="76"/>
+<text class="t" x="211" y="468">ntfy</text>
+<text class="s" x="211" y="490">push to my phone</text>
+<path class="a" d="M472 394 L472 438"/>
+<rect class="box" x="384" y="442" width="176" height="76"/>
+<text class="t" x="398" y="468">Discord</text>
+<text class="s" x="398" y="490">alerts, 7 AM briefing</text>
+<path class="a" d="M659 394 L659 438"/>
+<rect class="box" x="571" y="442" width="176" height="76"/>
+<text class="t" x="585" y="468">healthchecks</text>
+<text class="s" x="585" y="490">is hub itself up?</text>
+</svg>
+                            </div>
+                        </div>
+                        <p>hub is a Next.js 16 app in a pnpm monorepo. Every integration is its own small package with two halves: a server half that fetches the data, holds the secrets and reports metrics, and a client half with the cards that show it. The two are separate exports, so API keys never end up in the browser.</p>
+
+                        <p>The pages, cards and alert rules all come from one YAML file, and editing it reloads hub live with no restart. Adding my new media drive from <a href="./emergency-mode.html" class="internal-link">the last post</a> to the dashboard was a one-line change, and the rule under it is the one that's been warning me about media2:</p>
+                        <pre><code>pages:
+  - id: storage
+    sections:
+      - widgets:
+          - id: storage-media
+            type: host.storage
+            title: Media library
+            options: { view: folders, paths: [/srv/media, /srv/media2, /srv/media3] }
+
+alerts:
+  rules:
+    - id: disk-filling
+      widget: storage-buffalo
+      metric: days_to_full
+      below: 30
+      for: 1h
+      title: "buffalo fills up in about {value} days"</code></pre>
+                        <p>Rules read the recorded history, so "below 30 for 1h" means the prediction has to hold for an hour before my phone buzzes. Alerts go to <a href="https://ntfy.sh" class="external-link">ntfy</a> and a Discord channel, and they're sent off my network on purpose, so I still hear about it when the whole house is down. hub also pings healthchecks.io every minute, so if hub itself dies, something outside notices.</p>
+
+                        <h2>Where it runs</h2>
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <div style="padding: 1.2em; background: var(--dark);">
+<svg class="d" viewBox="0 0 760 640" width="100%" role="img" aria-labelledby="d2t" xmlns="http://www.w3.org/2000/svg"><title id="d2t">Where hub runs: buffalo and hawk at home, a DigitalOcean droplet with the sign-in gate, joined by Tailscale, plus internet services</title>
+<style>
+  .d text { font-family: system-ui, -apple-system, sans-serif; fill: var(--light); }
+  .d .t { font-size: 17px; font-weight: 600; }
+  .d .s { font-size: 13px; opacity: .7; }
+  .d .z { font-size: 14px; font-weight: 600; fill: var(--yellow); }
+  .d .box { fill: none; stroke: var(--light); stroke-width: 1.5; rx: 6; }
+  .d .hub { fill: none; stroke: var(--yellow); stroke-width: 2.5; rx: 8; }
+  .d .zone { fill: none; stroke: var(--light); stroke-opacity: .35; stroke-width: 1.5; stroke-dasharray: 2 5; rx: 10; }
+  .d .a { stroke: var(--light); stroke-width: 1.5; fill: none; marker-end: url(#arr2); }
+  .d .ay { stroke: var(--yellow); stroke-width: 1.5; fill: none; marker-end: url(#arry2); }
+  .d .ts { stroke: var(--blue); stroke-width: 2; fill: none; stroke-dasharray: 8 5; }
+  .d .pub { stroke: var(--light); stroke-width: 1.5; fill: none; stroke-dasharray: 2 4; marker-end: url(#arr2); }
+</style>
+<defs>
+  <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--light)"/></marker>
+  <marker id="arry2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--yellow)"/></marker>
+</defs>
+<rect class="zone" x="6" y="30" width="452" height="560"/>
+<text class="z" x="20" y="22">Home network</text>
+<rect class="hub" x="22" y="50" width="420" height="340"/>
+<text class="t" x="38" y="78">buffalo</text>
+<text class="s" x="38" y="98">Ryzen 5 2600, GTX 1650, Ubuntu 26.04</text>
+<rect x="38" y="114" width="8" height="8" fill="var(--yellow)"/>
+<text class="t" style="font-size:15px" x="56" y="123">hub</text>
+<text class="s" x="150" y="123">this dashboard</text>
+<rect x="38" y="146" width="8" height="8" fill="var(--yellow)"/>
+<text class="t" style="font-size:15px" x="56" y="155">Jellyfin</text>
+<text class="s" x="150" y="155">movies and shows, NVENC</text>
+<rect x="38" y="178" width="8" height="8" fill="var(--yellow)"/>
+<text class="t" style="font-size:15px" x="56" y="187">Sure</text>
+<text class="s" x="150" y="187">budgeting</text>
+<rect x="38" y="210" width="8" height="8" fill="var(--yellow)"/>
+<text class="t" style="font-size:15px" x="56" y="219">Karakeep</text>
+<text class="s" x="150" y="219">bookmarks</text>
+<rect x="38" y="242" width="8" height="8" fill="var(--yellow)"/>
+<text class="t" style="font-size:15px" x="56" y="251">Ollama</text>
+<text class="s" x="150" y="251">gemma3:4b on the GPU</text>
+<rect x="38" y="274" width="8" height="8" fill="var(--yellow)"/>
+<text class="t" style="font-size:15px" x="56" y="283">Pixel</text>
+<text class="s" x="150" y="283">photo settings</text>
+<rect x="38" y="306" width="8" height="8" fill="var(--yellow)"/>
+<text class="t" style="font-size:15px" x="56" y="315">k3d</text>
+<text class="s" x="150" y="315">learning Kubernetes</text>
+<rect x="38" y="338" width="8" height="8" fill="var(--yellow)"/>
+<text class="t" style="font-size:15px" x="56" y="347">Sidecars</text>
+<text class="s" x="150" y="347">backup, SMART, folder sizes</text>
+<rect class="box" x="22" y="408" width="200" height="84"/>
+<text class="t" x="36" y="434">hawk</text>
+<text class="s" x="36" y="456">Raspberry Pi 3</text>
+<text class="s" x="36" y="474">Pi-hole for DNS</text>
+<rect class="box" x="242" y="408" width="200" height="84"/>
+<text class="t" x="256" y="434">Router</text>
+<text class="s" x="256" y="456">Fidium fiber</text>
+<text class="s" x="256" y="474">gateway, DHCP</text>
+<rect class="box" x="22" y="508" width="420" height="64"/>
+<text class="t" x="36" y="534">Laptop and phone</text>
+<text class="s" x="36" y="556">at home they use Pi-hole and open hub directly</text>
+<path d="M122 406 L122 392 M342 406 L342 392 M232 506 L232 494" stroke="var(--light)" stroke-width="1.5"/>
+<rect class="zone" x="478" y="30" width="276" height="270"/>
+<text class="z" x="492" y="22">DigitalOcean droplet</text>
+<rect class="hub" x="494" y="50" width="244" height="84"/>
+<text class="t" x="508" y="76">hub-gate</text>
+<text class="s" x="508" y="98">Google sign-in in front</text>
+<text class="s" x="508" y="116">of hub.leblanc.sh</text>
+<rect class="box" x="494" y="146" width="244" height="64"/>
+<text class="t" x="508" y="172">Nginx Proxy Manager</text>
+<text class="s" x="508" y="194">HTTPS for my subdomains</text>
+<rect class="box" x="494" y="222" width="244" height="64"/>
+<text class="t" x="508" y="248">Gear Locker, monitoring</text>
+<text class="s" x="508" y="270">metrics for hub, Tailscale only</text>
+<rect class="zone" x="478" y="330" width="276" height="260"/>
+<text class="z" x="492" y="322">Internet</text>
+<rect class="box" x="494" y="350" width="244" height="64"/>
+<text class="t" x="508" y="376">Netlify</text>
+<text class="s" x="508" y="398">leblanc.sh, this blog</text>
+<rect class="box" x="494" y="426" width="244" height="64"/>
+<text class="t" x="508" y="452">ntfy and Discord</text>
+<text class="s" x="508" y="474">where alerts land</text>
+<rect class="box" x="494" y="502" width="244" height="72"/>
+<text class="t" x="508" y="528">APIs</text>
+<text class="s" x="508" y="550">NOAA, Google, Steam, Ring...</text>
+<path class="ts" d="M444 110 C 465 110, 470 92, 492 92"/>
+<line x1="20" y1="616" x2="50" y2="616" stroke="var(--light)" stroke-width="1.5"/><text class="s" x="58" y="620">home network</text>
+<line x1="170" y1="616" x2="200" y2="616" class="ts"/><text class="s" x="208" y="620">Tailscale</text>
+<line x1="300" y1="616" x2="330" y2="616" stroke="var(--light)" stroke-width="1.5" stroke-dasharray="2 4"/><text class="s" x="338" y="620">public internet</text>
+</svg>
+                            </div>
+                        </div>
+                        <p>Everything lives on <span class="highlight">buffalo</span>, an old Ryzen desktop with a GTX 1650 that does Jellyfin transcoding and runs the local LLM. hawk, a Raspberry Pi 3, handles DNS for the house. The droplet on DigitalOcean is the only thing with a public face.</p>
+
+                        <p>hub itself has no login. At home I open it directly. From anywhere else I go to hub.leblanc.sh, which lands on a small gate on the droplet that wants a Google sign-in with my account, and only then gets passed over Tailscale to buffalo. None of the admin ports are open to the internet. They only listen on the tailnet.</p>
+
+                        <p>The little helper containers that read drive health, measure folder sizes and run the nightly backup are locked down hard: no network, read-only file systems, and only the permissions they need. They write their numbers to a shared folder and hub reads them from there.</p>
+
+                        <h2>A few of the pages</h2>
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <a href="./img/hub-servers.jpg"><img src="./img/hub-servers.jpg" width="100%" alt="hub's Servers page: three machines with CPU, memory, disk and temperature, and a map of the home network, internet services and the droplet"/></a>
+                        </div>
+                        <p>Servers, with a map of what runs where. Hovering a machine shows what flows over each link.</p>
+
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <a href="./img/hub-storage.jpg"><img src="./img/hub-storage.jpg" width="100%" alt="hub's Storage page: drive health, free space and fill rate for each drive, Google storage, and the media library by folder"/></a>
+                        </div>
+                        <p>Storage. SMART health, free space and how fast each drive is filling. This is the card that's been yelling at me about media2 lately, and it's right.</p>
+
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <a href="./img/hub-network.jpg"><img src="./img/hub-network.jpg" width="100%" alt="hub's Network page: download and upload speed, ping, Pi-hole stats with most blocked domains, a speed chart and uptime bars"/></a>
+                        </div>
+                        <p>Network. Speed tests run from buffalo every 6 hours, so they measure the house rather than whatever Wi-Fi my laptop is on. The uptime bars are one HTTP check a minute per service.</p>
+
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <a href="./img/hub-cluster.jpg"><img src="./img/hub-cluster.jpg" width="100%" alt="hub's Cluster page: a honeycomb pod map with every pod healthy, node usage and a workloads table"/></a>
+                        </div>
+                        <p>The k3d learning cluster. Every pod is a hexagon coloured by health, and selecting one shows its details.</p>
+
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <a href="./img/hub-ai.jpg"><img src="./img/hub-ai.jpg" width="100%" alt="hub's AI page: tokens per hour, requests, generation speed and GPU memory for Ollama"/></a>
+                        </div>
+                        <p>Local AI. Ollama on the GTX 1650 summarises the weather forecast discussion and writes a morning briefing that lands in Discord at 7 AM. Not fast, but free and private. Further down the same page (not in the screenshot) is my Claude Code usage. Claude Code can send OpenTelemetry metrics to any endpoint, so mine reports to hub every minute while it works, and hub keeps daily totals: tokens, estimated cost at API prices, sessions, lines changed and commits.</p>
+
+                        <p>There are personal pages too: calendar, coursework, finances, health, the doorbell and the bird feeder. Those are my data, so no screenshots of them.</p>
+
+                        <h2>What's next</h2>
+                        <ul>
+                            <li>A card that lists every device on my LAN. My Fidium router has no API, so it'll be a small scanner on buffalo.</li>
+                            <li>A "what changed since you last looked" section on the Overview.</li>
+                            <li>A weekly review posted to Discord every Sunday.</li>
+                            <li>Moving one real service into the k3d cluster, so it's more than a demo.</li>
+                        </ul>
+                        <p>The repo is private for now, since it's wired so tightly to my own setup. If any of this is useful to you, send me an email.</p>
+                    </div>
+                </article>
+            </main>
+            <footer>
+                <div class="footer-container">
+                    <a href="../index.html" class="plain muted logo"><img src="../img/orange-k.png"></a>
+                    <a href="https://github.com/leblanck" class="external-link">Github</a>
+                    <!-- <a href="mailto:kyle@leblanc.sh" class="external-link">Email</a> -->
+                    <button class="copy-button">
+                        <a class="copy-text-wrapper"><span class="fa-regular fa-copy fa-sm"></span> <span class="copy-text">kyle@leblanc.sh</span></a>
+                  </button>
+                </div>
+                <div>
+                    <p>&copy; <time class="year">2026</time> - Made with <span class="fa-solid fa-heart span-green"></span> in Maine. </p>
+                </div>
+            </footer>
+        </div>
+    </body>
+    <script type="text/javascript" src="../script.js"></script>
+</html>
