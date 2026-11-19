@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>LeBlanc Engineering | Swapping a Dead Drive and Landing in Emergency Mode</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="LeBlanc Engineering is a blog and personal website dedicated to computer science, design, learning, and technology.">
+        <link rel="stylesheet" href="../styles.css">
+        <script src="https://kit.fontawesome.com/1a6fbd13c0.js" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <nav>
+            <div class="header">
+                <span class="title-link">
+                    <a class="internal-link plain" href="../index.html">LeBlanc Engineering</a>
+                </span>
+                <span class="about-link">
+                    <a class="plain muted" href="../about.html">About</a>
+                </span>
+            </div>
+        </nav>
+        <div>
+            <main>
+                <article>
+                    <div>
+                        <h1>Swapping a Dead Drive and Landing in Emergency Mode</h1>
+                        <table class="article-table">
+                            <tbody>
+                                <tr>
+                                    <td class="muted">Date</td>
+                                    <td>11/17/2026</td>
+                                </tr>
+                                <tr>
+                                    <td class="muted">Tags</td>
+                                    <td>
+                                        <a href="" class="tag">Ubuntu</a>
+                                        <a href="" class="tag">Homelab</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h2>A five minute job</h2>
+                        <p>My home server, buffalo, is an old Ryzen desktop running Ubuntu 26.04. It runs my dashboard, Jellyfin, a budgeting app and a handful of other containers. For a few weeks one of its drives (an old 320 GB WD laptop drive) had been failing its SMART checks with over 500 reallocated sectors. I'd stopped using it and told my dashboard to ignore it until I got around to pulling it.</p>
+
+                        <p>So I finally got around to it. Shut down from the GNOME menu, swapped the dead drive for a 1 TB drive I had lying around, booted it back up. Five minutes, tops.</p>
+
+                        <p>It did not boot.</p>
+
+                        <h2>Problem</h2>
+                        <p>The first boot threw an error about not being able to find a file (which I of course didn't write down) and then dropped into memtest86. The second try got further and stopped here:</p>
+                        <pre><code>You are in emergency mode. After logging in, type "journalctl -xb" to view
+system logs, "systemctl reboot" to reboot, or "exit" to continue bootup.
+Press Enter for maintenance
+(or press Control-D to continue):</code></pre>
+
+                        <p>My first thought was that I'd bumped a cable, or that the BIOS was now trying to boot from the new drive. Emergency mode right after touching drives usually means <span class="highlight">/etc/fstab</span> is pointing at a disk that isn't there anymore. So I hit Enter, got a root shell, and went to check it:</p>
+                        <pre><code># cat /etc/fstab
+cat: /etc/fstab: No such file or directory
+# lsblk -f
+sh: lsblk: not found</code></pre>
+
+                        <p>That was a fun moment. No fstab and no lsblk.</p>
+
+                        <p>It turns out this wasn't the emergency mode I was used to. Newer Ubuntu releases boot from a small temporary system first (the initramfs), find the real root disk, mount it, and then hand off. If mounting root fails, you get an emergency shell inside that tiny temporary system. Your real files aren't mounted, so there's no fstab, and most of the usual tools aren't there either. The tools that are there still answer the important question, which is whether the disk can be seen at all:</p>
+                        <pre><code>cat /proc/partitions   # every disk and partition the kernel can see
+blkid                  # their labels and UUIDs
+cat /proc/cmdline      # which UUID the bootloader told it to mount as root</code></pre>
+
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <img src="./img/buffalo-emergency.jpg" width="500px"/>
+                        </div>
+                        <p>Phone photo of a monitor, the finest form of documentation.</p>
+
+                        <p>This was actually good news. The system disk was there (<span class="highlight">sda2</span>), and its UUID matched the one in <span class="highlight">/proc/cmdline</span> exactly. So the cables were fine, the boot order was fine, and the new drive was just sitting there as <span class="highlight">sdc</span>, not bothering anyone. The disk was there. It just wouldn't mount.</p>
+
+                        <p>On a whim I tried mounting it by hand:</p>
+                        <pre><code># mount /dev/sda2 /sysroot
+# exit</code></pre>
+
+                        <p>And it booted. All the containers came back up. I was ready to call it a fluke and move on. Then I checked the journal for the boot that had failed:</p>
+                        <pre><code>systemd-fsck: /dev/sda2 contains a file system with errors, check forced.
+systemd-fsck: /dev/sda2: Directory inode 15478358, block #0, offset 0: directory corrupted
+systemd-fsck: /dev/sda2: UNEXPECTED INCONSISTENCY; RUN fsck MANUALLY.
+systemd-fsck:         (i.e., without -a or -p options)
+systemd-fsck: fsck failed with exit status 4.</code></pre>
+
+                        <p>There's the real problem. The drive swap had nothing to do with it. At some point, probably an earlier crash or a hard power off, the root file system picked up a corrupted directory. The automatic check at boot found it, decided it wasn't safe to fix on its own, and stopped the boot. Mounting it by hand just walked right past the warning. The corruption was still there, and now the server was running on top of it.</p>
+
+                        <h2>Solution</h2>
+                        <p>Before repairing anything I wanted to know whether the disk itself was dying, because if it was, the repair wouldn't last. smartmontools wasn't installed on the host, but my dashboard runs a small container that collects SMART data every day, so I borrowed that:</p>
+                        <pre><code>docker exec hub-smart-1 smartctl -H -A /dev/sda</code></pre>
+                        <p>The health check passed, with 1 reallocated sector, 0 pending and 0 uncorrectable. For an old 2.5" laptop drive that's honestly pretty good. So the problem was the file system, not the hardware.</p>
+
+                        <p>The fix is the thing the error message tells you to do. You just have to do it while the disk isn't mounted. Since the disk was still flagged as dirty, rebooting put me right back at the same emergency prompt, which is exactly where I wanted to be:</p>
+                        <pre><code># fsck.ext4 -fy /dev/sda2
+# reboot</code></pre>
+                        <p><span class="highlight">-f</span> forces a full check and <span class="highlight">-y</span> answers yes to every repair. Run it again until it comes back clean. On the next boot the automatic check reported <span class="highlight">/dev/sda2: clean</span>, and it booted the way it was supposed to.</p>
+
+                        <h2>Two more things that bit me</h2>
+                        <p><strong>My second media drive didn't mount.</strong> Its fstab line had <span class="highlight">nofail,x-systemd.device-timeout=10s</span>. <span class="highlight">nofail</span> did its job and let the server boot without it, but on a busy boot the drive showed up a few seconds after the 10 second window, so it got skipped. I bumped it to 90 seconds. Any containers that started while it was missing (Jellyfin, node-exporter) needed a restart before they could see it.</p>
+
+                        <p><strong>Everything was crawling.</strong> After the repair the system disk was busy about 80% of the time and every container was stuck waiting on it. The culprit was GNOME's file indexer, <span class="highlight">localsearch-3</span>, which decided this was a great time to read about 37 GB off a slow laptop drive. A server doesn't need desktop search, so:</p>
+                        <pre><code>systemctl --user mask --now localsearch-3.service localsearch-control-3.service</code></pre>
+                        <p>Disk wait went from 80% to under 1% in about a minute.</p>
+
+                        <h2>Takeaways</h2>
+                        <ul>
+                            <li>If <span class="highlight">/etc/fstab</span> is missing in emergency mode, you're in the initramfs and root never mounted. Use <span class="highlight">/proc/partitions</span>, <span class="highlight">blkid</span> and <span class="highlight">/proc/cmdline</span> to find out why.</li>
+                            <li>Read <span class="highlight">journalctl -b -p err</span> before you guess. I was sure it was a cable.</li>
+                            <li>Mounting root by hand gets you booted, but it skips the check that stopped you. Go back and run the fsck.</li>
+                            <li>Look at drives by serial (<span class="highlight">/dev/disk/by-id/</span>) before pulling or formatting one. The <span class="highlight">sdX</span> letters can change between boots.</li>
+                            <li>Give slow drives a generous fstab timeout, and keep <span class="highlight">nofail</span> on anything that isn't needed to boot.</li>
+                        </ul>
+
+                        <p>The new 1 TB drive is now set up as a third media drive, so the five minute job did eventually get done. It just took most of an afternoon.</p>
+                    </div>
+                </article>
+            </main>
+            <footer>
+                <div class="footer-container">
+                    <a href="../index.html" class="plain muted logo"><img src="../img/orange-k.png"></a>
+                    <a href="https://github.com/leblanck" class="external-link">Github</a>
+                    <!-- <a href="mailto:kyle@leblanc.sh" class="external-link">Email</a> -->
+                    <button class="copy-button">
+                        <a class="copy-text-wrapper"><span class="fa-regular fa-copy fa-sm"></span> <span class="copy-text">kyle@leblanc.sh</span></a>
+                  </button>
+                </div>
+                <div>
+                    <p>&copy; <time class="year">2026</time> - Made with <span class="fa-solid fa-heart span-green"></span> in Maine. </p>
+                </div>
+            </footer>
+        </div>
+    </body>
+    <script type="text/javascript" src="../script.js"></script>
+</html>
