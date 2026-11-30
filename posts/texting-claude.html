@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>LeBlanc Engineering | Texting Claude Code to Look After My Homelab</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="LeBlanc Engineering is a blog and personal website dedicated to computer science, design, learning, and technology.">
+        <link rel="stylesheet" href="../styles.css">
+        <script src="https://kit.fontawesome.com/1a6fbd13c0.js" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <nav>
+            <div class="header">
+                <span class="title-link">
+                    <a class="internal-link plain" href="../index.html">LeBlanc Engineering</a>
+                </span>
+                <span class="about-link">
+                    <a class="plain muted" href="../about.html">About</a>
+                </span>
+            </div>
+        </nav>
+        <div>
+            <main>
+                <article>
+                    <div>
+                        <h1>Texting Claude Over iMessage</h1>
+                        <table class="article-table">
+                            <tbody>
+                                <tr>
+                                    <td class="muted">Date</td>
+                                    <td>11/30/2026</td>
+                                </tr>
+                                <tr>
+                                    <td class="muted">Tags</td>
+                                    <td>
+                                        <a href="" class="tag">Homelab</a>
+                                        <a href="" class="tag">Claude Code</a>
+                                        <a href="" class="tag">macOS</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p><strong>TL;DR</strong> I can text (or Discord DM) Claude Code from my phone, and it answers questions about my homelab by reading my server directly. It can't change anything until I reply "yes" to the exact command it wants to run.</p>
+
+                        <p>---</p>
+
+                        <h2>Why text it?</h2>
+                        <p>Since building <a href="./hub.html" class="internal-link">hub</a>, my homelab is pretty good at telling me when something is wrong. A card goes red, an alert lands in Discord, and I know about it within a minute. What it can't do is tell me <i>why</i>. And that usually happens when I'm nowhere near my laptop.</p>
+
+                        <p>I already use Claude Code at my desk to build and fix most of this stuff. So the question was: could I just text it? "Why is the Storage page red?" "What do the Karakeep logs say?" "Restart that container." From my phone, from anywhere, and get a real answer back.</p>
+
+                        <h2>The Apple ID problem</h2>
+                        <p>The plan was simple. I have an M1 Pro MacBook that stays plugged into ethernet at home (it already runs my local AI models). Give it its own Apple ID, sign it into Messages, and have a small program read new texts and hand them to Claude Code.</p>
+
+                        <p>Then Apple wanted a second phone number to make a second Apple ID. Which I don't have. I looked at BlueBubbles and at forwarding a Google Voice number, and both felt like more moving parts than I wanted. So I took the quickest route: a private Discord bot named <span class="highlight">Jeeves</span>. Only I'm in its server, it only answers me, and it only ever connects <i>out</i> to Discord, so there are no ports open on my network.</p>
+
+                        <p>A few days later I did get a second Apple ID set up on the Mac, so iMessage went in alongside Discord. They're the same conversation, too. I can start something in Discord at my desk and finish it over text on the couch.</p>
+
+                        <h2>How it works</h2>
+                        <div class="image-wrapper">
+                            <div class="image-bar">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                        </svg>
+                            </div>
+                            <div style="padding: 1.2em; background: var(--dark);">
+<svg class="d" viewBox="0 0 760 560" width="100%" role="img" aria-labelledby="d1t" xmlns="http://www.w3.org/2000/svg"><title id="d1t">How the concierge works: a text or Discord DM reaches a bot on m1, which hands it to Claude Code. Claude Code reads buffalo through a read-only key, and changes things only through a second key after I reply yes.</title>
+<style>
+  .d text { font-family: system-ui, -apple-system, sans-serif; fill: var(--light); }
+  .d .t { font-size: 17px; font-weight: 600; }
+  .d .s { font-size: 13px; opacity: .7; }
+  .d .z { font-size: 14px; font-weight: 600; fill: var(--yellow); }
+  .d .box { fill: none; stroke: var(--light); stroke-width: 1.5; rx: 6; }
+  .d .hub { fill: none; stroke: var(--yellow); stroke-width: 2.5; rx: 8; }
+  .d .a { stroke: var(--light); stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+  .d .ay { stroke: var(--yellow); stroke-width: 1.5; fill: none; marker-end: url(#arry); }
+  .d .ok { stroke: var(--yellow); stroke-width: 1.5; fill: none; stroke-dasharray: 6 5; marker-end: url(#arry); }
+</style>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--light)"/></marker>
+  <marker id="arry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--yellow)"/></marker>
+</defs>
+<text class="z" x="10" y="22">My phone, wherever I am</text>
+<rect class="box" x="10" y="34" width="365" height="76"/>
+<text class="t" x="24" y="62">iMessage</text>
+<text class="s" x="24" y="86">a text to m1's own Apple ID</text>
+<rect class="box" x="385" y="34" width="365" height="76"/>
+<text class="t" x="399" y="62">Discord</text>
+<text class="s" x="399" y="86">a DM to Jeeves, a private bot</text>
+<path class="a" d="M136 112 L136 190"/>
+<path class="a" d="M567 112 L567 136 L380 136 L380 190"/>
+<rect class="hub" x="10" y="152" width="740" height="196"/>
+<text class="z" x="26" y="176">m1, an M1 Pro MacBook that never leaves the house</text>
+<rect class="box" x="26" y="194" width="220" height="100"/>
+<text class="t" x="40" y="220">iMessage reader</text>
+<text class="s" x="40" y="242">its own copy of Bun, the</text>
+<text class="s" x="40" y="260">only thing with Full Disk</text>
+<text class="s" x="40" y="278">Access</text>
+<path class="ay" d="M248 244 L266 244"/>
+<rect class="box" x="270" y="194" width="220" height="100"/>
+<text class="t" x="284" y="220">Bot</text>
+<text class="s" x="284" y="242">Bun and the Agent SDK,</text>
+<text class="s" x="284" y="260">one conversation,</text>
+<text class="s" x="284" y="278">asks me to approve</text>
+<path class="ay" d="M492 244 L510 244"/>
+<rect class="box" x="514" y="194" width="220" height="100"/>
+<text class="t" x="528" y="220">Claude Code</text>
+<text class="s" x="528" y="242">its own folder of rules</text>
+<text class="s" x="528" y="260">and a deny list it</text>
+<text class="s" x="528" y="278">can't edit</text>
+<text class="s" x="26" y="328">Replies go back the same way: AppleScript tells Messages to send, or the bot posts to Discord.</text>
+<path class="a" d="M590 350 L590 378 L190 378 L190 420"/>
+<path class="ok" d="M680 350 L680 420"/>
+<rect class="box" x="10" y="424" width="360" height="120"/>
+<text class="t" x="24" y="452">buffalo: read anything</text>
+<text class="s" x="24" y="476">a read-only SSH key; a small gate runs</text>
+<text class="s" x="24" y="496">each command without a shell</text>
+<text class="s" x="24" y="516">docker logs, journalctl, df, kubectl get</text>
+<rect class="box" x="390" y="424" width="360" height="120"/>
+<text class="t" x="404" y="452">buffalo: change things</text>
+<text class="s" x="404" y="476">a second key, used only after I reply</text>
+<text class="s" x="404" y="496">yes to that exact command</text>
+<text class="s" x="404" y="516">no answer in 15 minutes is a no</text>
+</svg>
+                            </div>
+                        </div>
+                        <p>The bot is a small TypeScript program run by Bun. Every message goes to Claude Code through the Agent SDK, which runs in its own folder on the Mac with its own <span class="highlight">CLAUDE.md</span> and settings. That's where the rules live: what it can run without asking, what it has to ask about, and what it can never do.</p>
+
+                        <h2>Read anything, change nothing (without asking)</h2>
+                        <p>This was the part I cared about most. I want it to be able to dig through logs freely, but I don't want a text message to be able to break my server.</p>
+
+                        <p>So it gets two SSH keys to buffalo. The first one can only run read-only commands. buffalo doesn't hand that key a shell, it passes each command to a tiny script that checks it against a list (docker ps/logs/stats, journalctl, df, git log, kubectl get, and so on) and runs it without a shell. Pipes, <span class="highlight">;</span>, <span class="highlight">&amp;&amp;</span>, .env files and keys are all refused. It can also read hub's own cards over hub's API, so "why is this red?" gets the same data the dashboard sees.</p>
+
+                        <p>The second key can do anything, and Claude Code has to ask me first, every time, with the exact command. On Discord that's an Allow / Deny button. Over iMessage it looks something like this:</p>
+
+                        <pre><code>Me:     karakeep looks stuck, can you restart it?
+Jeeves: I'd like to run:
+        ssh buffalo-admin docker restart karakeep
+        Reply yes 4f2 to allow or no 4f2 to deny.
+Me:     yes 4f2</code></pre>
+
+                        <p>The little code at the end matters. Without it, a "yes" I sent for one thing could approve something newer that I hadn't read yet. If I don't answer in 15 minutes, it's a no. And some things aren't even on the menu: sudo, rm -rf, reboots, disk changes, reading .env files or my messages, and editing its own rules.</p>
+
+                        <h2>Two Mac things that bit me</h2>
+                        <p><strong>Full Disk Access.</strong> Messages keeps its history in a database that only a process with Full Disk Access can read. I really didn't want to give that to Bun, or to Claude Code, since then anything Claude ran could read every file on the Mac. So the iMessage reader runs from its own separate copy of the Bun binary, and that one copy is the only thing with access. It writes new messages to a file, and the bot (with no special access) picks them up from there.</p>
+
+                        <p><strong>"Not logged in."</strong> Claude Code keeps its login in the macOS keychain, and a process started over SSH can't read the keychain. So my first attempt, starting it over SSH, just failed. The fix was running the bot as a LaunchAgent in my normal login session, which also means it starts at login and restarts itself if it ever stops.</p>
+
+                        <h2>An idea inbox</h2>
+                        <p>My favorite side effect has nothing to do with fixing things. If I text "note an idea: ..." it adds a line to an inbox file on the Mac, no approval needed. Next time I sit down with Claude Code at my laptop, I tell it to pull in Jeeves's ideas and it folds them into the ideas list in hub's repo.</p>
+
+                        <p>This post started as one of those texts. (Very meta, I know.)</p>
+
+                        <h2>The risks</h2>
+                        <p>It's not risk-free and I don't want to pretend it is. Anyone with my unlocked phone, my Discord account or my Apple ID could ask it things and approve changes. And logs, web pages and command output can contain text that tries to give it instructions. It's told to treat all of that as data, and changes still need my reply, but I read every request before I say yes. Discord DMs also aren't end-to-end encrypted, so I never send passwords or tokens that way.</p>
+
+                        <h2>What's next</h2>
+                        <ul>
+                            <li>Critical alerts by iMessage, so the important ones show up as a text instead of one more Discord notification.</li>
+                            <li>Installing apt updates from a text, instead of an alert telling me to go run sudo apt upgrade myself.</li>
+                        </ul>
+                    </div>
+                </article>
+            </main>
+            <footer>
+                <div class="footer-container">
+                    <a href="../index.html" class="plain muted logo"><img src="../img/orange-k.png"></a>
+                    <a href="https://github.com/leblanck" class="external-link">Github</a>
+                    <!-- <a href="mailto:kyle@leblanc.sh" class="external-link">Email</a> -->
+                    <button class="copy-button">
+                        <a class="copy-text-wrapper"><span class="fa-regular fa-copy fa-sm"></span> <span class="copy-text">kyle@leblanc.sh</span></a>
+                  </button>
+                </div>
+                <div>
+                    <p>&copy; <time class="year">2026</time> - Made with <span class="fa-solid fa-heart span-green"></span> in Maine. </p>
+                </div>
+            </footer>
+        </div>
+    </body>
+    <script type="text/javascript" src="../script.js"></script>
+</html>
